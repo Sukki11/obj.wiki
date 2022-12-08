@@ -45,7 +45,7 @@ In this example, typically objections can either be added in sequence or test.
 **Objection in sequence:-**
 objection is raised when it started as a root sequence (a sequence which has no parent sequence), and to drop the objection when it is finished as a root sequence.
 
-            class wr_rd_seq extends uvm_sequence#(mem_seq_item);
+            class ex_seq extends uvm_sequence#(s_seq_item);
             task pre_body();
             // raise objection if started as a root sequence
             if(starting_phase != null)
@@ -53,8 +53,7 @@ objection is raised when it started as a root sequence (a sequence which has no 
             endtask
 
             task body();
-            `uvm_do_with(req,wr_en==1);
-            `uvm_do_with(req,rd_en==1);
+            `uvm_do(req)
             endtask
 
             task post_body();
@@ -71,10 +70,10 @@ for a particular phase. so objections were used in the sequence if it is default
 **Objection in test:-**
 If the sequence need to be started explicitly i.e in the test, then the objections were added in the test instead of sequence
 
-         class wr_rd_test extends uvm_test;
+         class ex_test extends uvm_test;
          task main_phase(uvm_phase phase);
          phase.raise_objection(); //rasing objection
-         wr_rd_seq.start(mem_agent.sequencer);
+         ex_seq.start(ex_agent.sequencer);
          phase.drop_objection();  //droping objection
          endtask
          endclass
