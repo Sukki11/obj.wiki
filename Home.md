@@ -28,7 +28,8 @@ There is a built-in objection for each phase, which provides a way for component
 
 The component or sequence will raise a phase objection at the beginning of an activity that must be completed before the phase stops, so the objection will be dropped at the end of that activity. Once all of the raised objections are dropped, the phase terminates.
 
-**Example:-**
+**Example:-**  
+
       class agent extends uvm_agent;
       task run_phase(uvm_phase phase);
       phase.raise_objection(this);
