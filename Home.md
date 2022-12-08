@@ -1,4 +1,4 @@
- # **UVM Objection **
+ # UVM Objection 
 * Objections are used to stop the simulation process. 
 * Using this simulator where to start and stop the simulation.
 * To make the simulator when to go for extract phase we use objections.
