@@ -1,6 +1,6 @@
  # UVM Objection 
 * Objections are used to stop the simulation process. 
-* Using this simulator where to start and stop the simulation.
+* Using this simulator knows where to start and stop the simulation.When number of raised objections are equal to number of dropped objections then the simulation stops.
 * To make the simulator when to go for extract phase we use objections.
 
 * Components and Objects can raise and drop objections.
@@ -80,4 +80,8 @@ If the sequence need to be started explicitly i.e in the test, then the objectio
          endclass
 
 **Note:**
-When the sequence is started explicitly, the starting_phase member is null, so the sequence will not raise or drop the phase objection.
+When the sequence is started explicitly, the starting_phase member is null, so the sequence will not raise or drop the phase objection.  
+
+**Set drain time**    
+Drain time is the time for which the simulation halts after the last objection is dropped in a phase,It is the actual time at which the phase is ended.
+* We can set drain time in any phase before run phase. usually done in test.  
