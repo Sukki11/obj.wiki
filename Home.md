@@ -104,5 +104,14 @@ code snippet:
          endtask 
          endclass
 
-Here when the test `ex_test` is being called each and every phase in it is called implicitly.and in run phase we set drain time as 2 which means the whole phase takes 2 nanoseconds to finish.  
-[lablink](https://github.com/vineethkumarv/vk/blob/master/obj_uvm.sv) 
+Here when the test `ex_test` is being called each and every phase in it is called implicitly.and in run phase we set drain time as 2 which means the whole phase takes 2 nanoseconds to finish.    
+ output:  
+![image](https://user-images.githubusercontent.com/113414009/211302361-454e7be4-cdda-45fe-ad66-c079aa061320.png)
+
+
+[Git lablink ](https://github.com/vineethkumarv/vk/blob/master/obj_uvm.sv)    
+ 
+## phase_ready_to_end  
+* phase_ready_to_end() is called whenever the total objection count for the current phase decrements to 0.  
+* For every type of phase, phase_ready_to_end will be iterated for 19 times. After this iteration, all forks will be killed.  
+*  If the objection is raised and dropped in phase_ready_to_end(), it will be called again. To avoid endless loops, there is a maximum count of phase_ready_to_end() that defaults to 20.
