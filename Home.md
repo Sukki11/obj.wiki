@@ -88,7 +88,16 @@ Drain time is the time for which the simulation halts after the last objection i
 * We can set drain time in any phase before run phase. usually done in test.     
 
          class ex_test extends uvm_test;
-         virtual function void build_phase(uvm_phase phase);
-         phase.phase_done.set_drain_time(this,15);//when number of dropped obj = number of raised obj,from that clock the simulation will wait for 15 clocks at each of the phase.
-         endfunction
+          ......  
+         task run_phase(uvm_phase phase);                                                                  
+          phase.raise_objection(this);                                                                    
+          phase.phase_done.set_drain_time(this,2);                                                        
+          `uvm_info("Run_phase",$sformatf("%0t all ok",$time),UVM_LOW)                                    
+          #5                                                                                              
+          phase.drop_objection(this);                                                                     
+          #2 `uvm_info("Run_phase",$sformatf("%0t dropped obj",$time),UVM_LOW)                            
+         endtask 
          endclass
+
+Here when the test `ex_test` is being called each and every phase in it is called implicitly.and in run phase we set drain time as 2 which means the whole phase takes 2 nanoseconds to finish.  
+[lablink](https://github.com/vineethkumarv/vk/blob/master/obj_uvm.sv) 
