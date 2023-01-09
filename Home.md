@@ -83,9 +83,14 @@ Below code shows how to.
 **Note:**
 When the sequence is started explicitly, the starting_phase member is null, so the sequence will not raise or drop the phase objection.  
 
-**Set drain time**    
+## Set drain time    
 Drain time is the time for which the simulation halts after the last objection is dropped in a phase,It is the actual time at which the phase is ended.
 * We can set drain time in any phase before run phase. usually done in test.     
+syntax:    
+
+          phase.phase_done.set_drain_time(this,2);  
+Here `phase` is the uvm_phase object which has handle called `phase_done` in which the function set_drain_time exists.  
+code snippet:  
 
          class ex_test extends uvm_test;
           ......  
