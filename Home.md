@@ -69,7 +69,8 @@ for a particular phase. so objections were used in the sequence if it is default
 
 
 **Objection in test:-**
-If the sequence need to be started explicitly i.e in the test, then the objections were added in the test instead of sequence
+If the sequence need to be started explicitly i.e in the test, then the objections were added in the test instead of sequence.
+Below code shows how to.
 
          class ex_test extends uvm_test;
          task main_phase(uvm_phase phase);
@@ -84,4 +85,10 @@ When the sequence is started explicitly, the starting_phase member is null, so t
 
 **Set drain time**    
 Drain time is the time for which the simulation halts after the last objection is dropped in a phase,It is the actual time at which the phase is ended.
-* We can set drain time in any phase before run phase. usually done in test.  
+* We can set drain time in any phase before run phase. usually done in test.     
+
+         class ex_test extends uvm_test;
+         virtual function void build_phase(uvm_phase phase);
+         phase.phase_done.set_drain_time(this,15);//when number of dropped obj = number of raised obj,from that clock the simulation will wait for 15 clocks at each of the phase.
+         endfunction
+         endclass
